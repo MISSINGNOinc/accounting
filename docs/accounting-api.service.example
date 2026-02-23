@@ -1,0 +1,21 @@
+# Example systemd unit for the Film Production Accounting API.
+# Copy to /etc/systemd/system/accounting-api.service and adjust User, WorkingDirectory, and Environment.
+# Then: sudo systemctl daemon-reload && sudo systemctl enable --now accounting-api
+
+[Unit]
+Description=Film Production Accounting API
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=richgilberto
+Group=richgilberto
+WorkingDirectory=/var/www/html/accounting
+Environment=PYTHONPATH=/var/www/html/accounting
+EnvironmentFile=/var/www/html/accounting/.env
+ExecStart=/var/www/html/accounting/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --root-path /accounting
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
